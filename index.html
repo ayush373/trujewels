@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TRU JEWELS · Bespoke Fine Jewellery</title>
+<meta name="description" content="A bespoke jewellery studio crafting personalised diamond, gold and gem jewellery.">
+<meta property="og:title" content="TRU JEWELS · Bespoke Fine Jewellery">
+<meta property="og:description" content="Where luxury takes its purest form. Design your own piece with us.">
+<meta property="og:image" content="https://ayush373.github.io/trujewels/img/share.jpg">
+<link rel="icon" href="img/monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F3EFE9;--paper:#EAE3D9;--sand:#D2C1B0;--bronze:#8F6547;--ink:#2B1A12;--olive:#3B4529;--moss:#2A311D;--mut:#6b5443;--line:rgba(43,26,18,.14);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--ivory);color:var(--ink);font-family:Jost,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,h4,blockquote{font-family:"Cormorant Garamond",serif;font-weight:300}
+h2{font-size:clamp(38px,4.6vw,68px);line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--ink);padding:15px 26px;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--ink);color:var(--ivory)}
+.btn.solid{background:var(--olive);border-color:var(--olive);color:var(--ivory)}
+.btn.solid:hover{background:var(--moss)}
+.btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(243,239,233,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 5vw}
+nav{display:flex;gap:26px;font-size:12px;font-weight:400;letter-spacing:.16em;text-transform:uppercase}
+nav a:hover{color:var(--bronze)}
+.brand{display:flex;flex-direction:column;align-items:center;gap:4px}
+.brand img{width:40px;height:auto}
+.brand span{font-family:Cinzel,serif;letter-spacing:.34em;font-size:15px;color:var(--bronze);margin-right:-.34em}
+.right{justify-self:end;display:flex;gap:10px}
+.right .btn{padding:11px 18px}
+.menu{display:none;width:44px;height:44px}
+.menu i{display:block;width:22px;height:1px;background:var(--ink)}.menu i+i{margin-top:7px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100svh - 84px)}
+.copy{display:flex;flex-direction:column;justify-content:center;padding:4vw 5vw 4vw 7vw;gap:26px}
+.hero h1{font-size:clamp(48px,6.2vw,98px);line-height:.98;letter-spacing:-.01em}
+.hero h1 em{color:var(--bronze)}
+.copy p{max-width:450px;font-size:17px;line-height:1.7;color:#5a4636}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:36px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
+.facts b{display:block;font-family:"Cormorant Garamond";font-weight:400;font-size:24px}
+.facts span{font-size:13px;color:var(--mut)}
+.media{position:relative;overflow:hidden}
+.media img{position:absolute;inset:0;object-position:50% 85%;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.tag{position:absolute;left:24px;bottom:24px;background:var(--ivory);padding:14px 20px;font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-size:21px}
+/* moving images */
+.homes{background:var(--olive);color:var(--ivory);padding:96px 0 104px;overflow:hidden}
+.homes .h{display:flex;justify-content:space-between;align-items:end;padding:0 6vw;margin-bottom:44px;gap:24px}
+.homes .btn{border-color:rgba(243,239,233,.5)}.homes .btn:hover{background:var(--ivory);color:var(--olive)}
+.row{display:flex;width:max-content;animation:slide 60s linear infinite}
+.row:hover{animation-play-state:paused}
+.row div{width:300px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;flex:none;margin-right:18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:116px 6vw}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px;gap:30px}
+.head p{max-width:390px;line-height:1.7;color:var(--mut);font-size:16px}
+/* collections */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.cat .ph{aspect-ratio:3/4;overflow:hidden;background:var(--paper)}
+.cat img{transition:transform 1.2s var(--ease)}.cat:hover img{transform:scale(1.06)}
+.cat h3{font-weight:400;font-size:23px;margin-top:15px;line-height:1.1}
+/* pieces */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,23.5%);gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:22px;scrollbar-width:thin;scrollbar-color:var(--sand) transparent}
+.piece{scroll-snap-align:start;display:flex;flex-direction:column}
+.piece .ph{aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
+.piece img{transition:transform 1.2s var(--ease)}.piece:hover img{transform:scale(1.05)}
+.piece h3{font-weight:400;font-size:23px;line-height:1.15;margin-top:15px}
+.piece p{font-size:14px;color:var(--mut);margin:5px 0 16px}
+.piece .two{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-top:auto}
+.two>*{padding:13px 6px;font-size:14px;font-weight:400;text-align:center;transition:.25s}
+.two>*+*{border-left:1px solid var(--line)}
+.two>*:hover{background:var(--olive);color:var(--ivory)}
+/* builder */
+.builder{background:var(--paper)}
+.top{text-align:center;max-width:720px;margin:0 auto 52px}
+.top p{color:var(--mut);margin-top:18px;line-height:1.65;font-size:16px}
+.bwrap{scroll-margin-top:104px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+.panel{background:var(--ivory);border-radius:16px;padding:36px}
+.prog{display:flex;gap:6px;margin-bottom:28px}
+.prog i{flex:1;height:2px;background:var(--line);transition:.4s}.prog i.on{background:var(--bronze)}
+.q{display:none;animation:fade .5s}.q.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.q small.n{font-size:14px;color:var(--bronze);font-weight:400}
+.q h3{font-size:38px;line-height:1.1;margin:4px 0 24px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.o{border:1px solid var(--line);border-radius:12px;padding:18px 16px;text-align:left;transition:.25s;background:#FBF9F5;display:flex;flex-direction:column;gap:7px}
+.o:hover{border-color:var(--olive)}
+.o.on{border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive);background:#fff}
+.o svg{width:34px;height:34px;stroke:var(--bronze);fill:none;stroke-width:1.2}
+.o b{font-weight:400;font-size:16px}
+.o small{font-size:13px;color:var(--mut);line-height:1.4}
+.sw{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
+.sub{display:block;font-size:15px;font-weight:400;margin:26px 0 12px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px;font:300 16px Jost;color:var(--ink);resize:vertical;min-height:96px;background:#fff}
+.nav{display:flex;justify-content:space-between;margin-top:30px}
+.nav .btn:disabled{opacity:.3;pointer-events:none}
+.sum{position:sticky;top:104px;background:var(--moss);color:var(--ivory);border-radius:16px;overflow:hidden}
+.sum .ph{aspect-ratio:4/3}
+.sum .in{padding:28px}
+.sum h3{font-size:32px;margin-bottom:14px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:15px;margin-bottom:24px}
+.sum dt{color:#bfc3ad}.sum dd{text-align:right}
+.sum .btn{width:100%;background:var(--ivory);color:var(--moss);border-color:var(--ivory)}
+.sum .btn:hover{background:var(--sand)}
+.sum p{font-size:14px;color:#bfc3ad;margin-top:14px;text-align:center;line-height:1.5}
+/* journey */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--line);padding-top:36px}
+.steps b{font-family:"Cormorant Garamond";font-weight:300;font-size:58px;color:var(--bronze);display:block;line-height:1}
+.steps h3{font-weight:400;font-size:25px;margin:16px 0 9px}
+.steps p{font-size:15px;line-height:1.65;color:var(--mut)}
+/* house */
+.edit{display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
+.edit .ph{height:86vh;min-height:560px}
+.edit .t{display:flex;flex-direction:column;justify-content:center;padding:7vw;gap:28px}
+.edit blockquote{font-style:italic;font-size:clamp(34px,3.7vw,56px);line-height:1.14}
+.edit p{line-height:1.8;color:#5a4636;max-width:470px;font-size:16px}
+/* guide */
+.cs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cs div{border-top:1px solid var(--ink);padding-top:20px}
+.cs h3{font-size:54px;color:var(--bronze);line-height:1}
+.cs h4{font-family:Jost;font-weight:400;font-size:17px;margin:12px 0 8px}
+.cs p{color:var(--mut);line-height:1.65;font-size:15px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:64px}
+.vs>div{border-radius:16px;padding:40px;border:1px solid var(--line)}
+.vs>div:last-child{background:var(--olive);color:var(--ivory)}
+.vs h3{font-size:38px;margin-bottom:16px}
+.vs li{list-style:none;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.vs>div:last-child li{border-color:rgba(243,239,233,.2)}
+/* insta */
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ig a{aspect-ratio:1;overflow:hidden}.ig img{transition:.6s}.ig a:hover img{transform:scale(1.05)}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:6vw;padding-top:0}
+details{border-bottom:1px solid var(--line);padding:21px 0}details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-size:18px;font-weight:400;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--bronze);font-size:24px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:var(--mut);line-height:1.7;margin-top:12px;max-width:62ch;font-size:16px}
+.cta{text-align:center;background:var(--ink);color:var(--ivory);padding:120px 6vw}
+.cta img{width:68px;height:auto;margin:0 auto 26px}
+.cta h2{margin-bottom:22px}
+.cta p{color:#cbb9a7;max-width:520px;margin:0 auto 38px;line-height:1.7;font-size:17px}
+.cta .btn{border-color:var(--sand)}.cta .btn:hover{background:var(--sand);color:var(--ink)}
+footer{background:#1d120c;color:#b8a491;padding:36px 6vw;display:flex;justify-content:space-between;font-size:14px;flex-wrap:wrap;gap:14px;padding-right:110px}
+.float{position:fixed;right:20px;bottom:20px;z-index:15;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.float{transition:.4s}.float.off{opacity:0;pointer-events:none;transform:translateY(20px)}
+.float svg{width:27px;height:27px;fill:#fff}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.js .reveal.in{opacity:1;transform:none}
+@media(max-width:1100px) and (min-width:901px){.cats{grid-template-columns:repeat(3,1fr)}nav{gap:16px;letter-spacing:.06em}}
+@media(max-width:900px){
+ html{scroll-padding-top:70px}
+ .bar{grid-template-columns:44px 1fr 44px;padding:9px 12px}
+ .menu{display:block;padding:18px 11px}
+ .brand{gap:2px}.brand img{width:30px}.brand span{font-size:12px}
+ .right .btn{border:0;padding:0;width:44px;height:44px}.right .btn span{display:none}.right .btn svg{width:22px;height:22px}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ivory);flex-direction:column;gap:0;padding:6px 22px 18px;border-bottom:1px solid var(--line);font-size:14px}
+ nav.open{display:flex}nav a{padding:15px 0;border-bottom:1px solid var(--line)}
+ .hero{grid-template-columns:1fr;min-height:0}.media{height:56svh;order:-1}.copy{padding:36px 22px 56px;gap:22px}
+ .tag{left:14px;bottom:14px;font-size:18px;padding:10px 15px}
+ .acts .btn{flex:1 1 100%}.facts{gap:18px 30px}.facts b{font-size:21px}
+ .homes{padding:72px 0 78px}.homes .h{flex-direction:column;align-items:start;padding:0 22px;margin-bottom:32px}
+ .homes h2 br{display:none}.homes h2{text-wrap:balance}
+ .row div{width:215px;margin-right:12px}.row{animation-duration:45s}
+ section{padding:78px 22px}.head{flex-direction:column;align-items:start;gap:18px;margin-bottom:36px}
+ .cats{grid-template-columns:1fr 1fr;gap:24px 14px}
+ .rail{grid-auto-columns:76%;gap:14px;margin-right:-22px;padding-right:22px}
+ .builder{padding:78px 14px}.top{margin-bottom:36px;padding:0 8px}.bwrap{grid-template-columns:minmax(0,1fr);gap:16px}.panel{padding:24px 16px}
+ .q h3{font-size:32px}.opts{grid-template-columns:1fr 1fr;gap:8px}.o{padding:14px 12px}
+ .nav .btn{padding:14px 20px}.sum{position:static}
+ .steps{grid-template-columns:1fr 1fr;gap:34px 20px}.steps b{font-size:46px}.steps h3{font-size:23px}
+ .edit{grid-template-columns:1fr}.edit .ph{height:62vh;min-height:0}.edit .t{padding:56px 22px 64px}
+ .cs{grid-template-columns:1fr 1fr;gap:32px 18px}.cs h3{font-size:42px}.vs{grid-template-columns:1fr;margin-top:48px}.vs>div{padding:28px 24px}
+ .ig{grid-template-columns:repeat(3,1fr)}
+ .faq{grid-template-columns:1fr;gap:30px;padding-top:0}.cta{padding:90px 22px}
+ footer{padding:28px 90px 32px 22px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg style="display:none"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol></svg>
+
+<header><div class="bar">
+  <button class="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <nav id="nav"><a href="#collections">Collections</a><a href="#design">Design Your Own</a><a href="#guide">Diamond Guide</a></nav>
+  <a class="brand" href="#"><img src="img/monogram.png" alt=""><span>TRU JEWELS</span></a>
+  <div class="right"><a class="btn" aria-label="WhatsApp" data-wa="Hi TRU JEWELS, I'd like to know more about your jewellery."><svg><use href="#wa"/></svg><span>WhatsApp</span></a></div>
+</div></header>
+
+<div class="hero">
+  <div class="copy">
+    <h1>Where luxury takes its <em>purest</em> form</h1>
+    <p>A bespoke studio for diamond, gold and gem jewellery. Choose the piece, the gold and the stones, and we craft it around your story.</p>
+    <div class="acts"><a class="btn solid" href="#design">Design your own</a><a class="btn" href="#collections">Explore</a></div>
+    <div class="facts"><div><b>22K · 18K · 14K</b><span>Hallmarked gold</span></div><div><b>Natural or lab-grown</b><span>Certified diamonds</span></div><div><b>Pan-India</b><span>Delivery</span></div></div>
+  </div>
+  <div class="media"><img src="img/064.webp" alt="Amethyst and emerald collar by TRU JEWELS"><div class="tag">Amethyst &amp; emerald collar</div></div>
+</div>
+
+<div class="homes">
+  <div class="h reveal"><h2>Another TRU JEWELS creation<br>finds its home</h2><a class="btn" href="https://www.instagram.com/trujewels_/" target="_blank" rel="noopener">See more on Instagram</a></div>
+  <div class="row" id="homes"></div>
+</div>
+
+<section id="collections">
+  <div class="head reveal"><h2>Collections</h2><p>Every piece can be made in 22KT, 18KT or 14KT gold, with natural or lab-grown diamonds of your choice.</p></div>
+  <div class="cats" id="cats"></div>
+</section>
+
+<section id="pieces" style="padding-top:0">
+  <div class="head reveal"><h2>Recently crafted</h2><p>Ask us about a piece on WhatsApp, or take it as a starting point and make it yours.</p></div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="builder" id="design">
+  <div class="top reveal"><h2>Your piece,<br>designed with you</h2><p>Five simple choices. If you're not sure about something, pick “Help me choose” and we'll guide you on WhatsApp.</p></div>
+  <div class="bwrap">
+    <div class="panel">
+      <div class="prog" id="prog"></div>
+      <div id="qs"></div>
+      <div class="nav"><button class="btn" id="bk">Back</button><button class="btn solid" id="nx">Next</button></div>
+    </div>
+    <aside class="sum" id="sum">
+      <div class="ph"><img id="sImg" src="img/101.webp" alt=""></div>
+      <div class="in"><h3>Your design</h3><dl id="sDl"></dl>
+        <a class="btn" id="sGo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Send on WhatsApp</a>
+        <p>We'll reply with design options and a personal quote.</p></div>
+    </aside>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="head reveal"><h2>The bespoke journey</h2><p>Your piece starts with a conversation, not a price tag.</p></div>
+  <div class="steps reveal">
+    <div><b>1</b><h3>Share your idea</h3><p>Send your design, a reference photo or simply a feeling on WhatsApp.</p></div>
+    <div><b>2</b><h3>Design &amp; quote</h3><p>We suggest gold, stones and a design, with a personal quote.</p></div>
+    <div><b>3</b><h3>Crafted by hand</h3><p>Our artisans set every stone with precision and care.</p></div>
+    <div><b>4</b><h3>Delivered to you</h3><p>Certified, hallmarked and delivered anywhere in India.</p></div>
+  </div>
+</section>
+
+<div class="edit">
+  <div class="ph"><img loading="lazy" src="img/003.webp" alt="Pink sapphire and diamond choker"></div>
+  <div class="t reveal"><blockquote>“True luxury whispers. It never needs to announce itself.”</blockquote>
+    <p>From timeless classics to modern custom designs, we create fine jewellery made with precision, purity and elegance, just for you.</p></div>
+</div>
+
+<section id="guide">
+  <div class="head reveal"><h2>The diamond guide</h2><p>Every TRU JEWELS diamond comes certified. Here is what the certificate tells you.</p></div>
+  <div class="cs reveal">
+    <div><h3>Cut</h3><h4>The sparkle</h4><p>How well a diamond reflects light. A well-cut stone has the most brilliance and fire.</p></div>
+    <div><h3>Colour</h3><h4>The whiteness</h4><p>Graded D to Z. The less colour, the more light passes through the stone.</p></div>
+    <div><h3>Clarity</h3><h4>The purity</h4><p>Tiny marks inside the stone. Most are invisible to the eye.</p></div>
+    <div><h3>Carat</h3><h4>The size</h4><p>The weight of the diamond. The right shape can make it look bigger.</p></div>
+  </div>
+  <div class="vs reveal">
+    <div><h3>Natural diamonds</h3><ul><li>Formed in the earth over billions of years</li><li>Rare, with heritage value</li><li>Ideal for heirlooms and solitaires</li></ul></div>
+    <div><h3>Lab-grown diamonds</h3><ul><li>Same sparkle, chemistry and hardness</li><li>A larger look for the same budget</li><li>Ideal for everyday and statement pieces</li></ul></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="head reveal"><h2>@trujewels_</h2><a class="btn" href="https://www.instagram.com/trujewels_/" target="_blank" rel="noopener">Follow on Instagram</a></div>
+  <div class="ig" id="ig"></div>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Good to know</h2>
+  <div>
+    <details open><summary>How do I get a price?</summary><p>Every piece is made to order. The price depends on your gold purity, stones and size, so we share a personal quote on WhatsApp.</p></details>
+    <details><summary>Can you recreate a design I've seen?</summary><p>Yes. Send us a photo or sketch on WhatsApp and we'll suggest how to make it yours.</p></details>
+    <details><summary>Is the gold hallmarked and are the diamonds certified?</summary><p>Yes. All our jewellery is certified and hallmarked.</p></details>
+    <details><summary>Do you deliver outside my city?</summary><p>Yes, we deliver across India.</p></details>
+  </div>
+</section>
+
+<div class="cta">
+  <img src="img/monogram.png" alt="">
+  <h2>Let's create something<br>that's truly yours</h2>
+  <p>Tell us what you have in mind. We'll take it from there, personally.</p>
+  <a class="btn" data-wa="Hi TRU JEWELS, I'd like to create a custom piece."><svg><use href="#wa"/></svg>Chat on WhatsApp</a>
+</div>
+<footer><span>© TRU JEWELS</span><span>Diamonds, Kundan, Polki and Gemstones</span></footer>
+<a class="float off" data-wa="Hi TRU JEWELS!" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
