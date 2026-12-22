@@ -233,6 +233,7 @@ nav a[aria-current]{color:var(--bronze)}
 .piece[hidden]{display:none}
 .more{text-align:center;margin-top:34px}
 .edit h2{line-height:1.02}
+@media(min-width:901px){.edit+.consult .ph{order:2}}
 .builder{padding-top:72px}
 .top h1{font-size:clamp(38px,4.6vw,68px);line-height:1}
 .from{display:flex;align-items:center;gap:16px;width:max-content;max-width:100%;margin:26px auto 0;background:var(--ivory);border-radius:14px;padding:10px 22px 10px 10px;text-align:left;font-size:15px}
@@ -297,6 +298,19 @@ footer nav{letter-spacing:0;text-transform:none;font-size:14px;font-weight:300}
     <p>Choose the piece, the gold and the stones in five simple steps. Or upload a photo of a design you love, and we'll get back to you with details.</p>
     <div class="acts"><a class="btn solid" href="design-your-own.html">Start designing</a><a class="btn" href="design-your-own.html#own">Upload a design</a></div></div>
 </div>
+
+<section class="consult" id="consult">
+  <div class="ph"><img loading="lazy" src="../img/085.webp" alt="Polki emerald bridal necklace by TRU JEWELS"></div>
+  <form id="cf" class="reveal">
+    <span class="eb">Private consultation</span>
+    <h2>Begin your <em>piece</em></h2>
+    <div><label for="cN">Your name</label><input id="cN" required placeholder="Name" autocomplete="name"></div>
+    <div><label for="cT">I'm looking for</label><select id="cT"></select></div>
+    <div><label for="cW">Preferred time to talk</label><select id="cW"></select></div>
+    <button class="btn" type="submit"><svg><use href="#wa"/></svg>Continue on WhatsApp</button>
+    <p class="nt">Opens WhatsApp with your message ready. Nothing is stored on this website.</p>
+  </form>
+</section>
 
 <section id="insta">
   <div class="head reveal"><h2>@trujewels_</h2><a class="btn" href="https://www.instagram.com/trujewels_/" target="_blank" rel="noopener">Follow on Instagram</a></div>
@@ -396,6 +410,11 @@ const pick=["TJ-S01","TJ-N01","TJ-E01","TJ-B05","TJ-N05","TJ-R02","TJ-M01","TJ-N
 const card=i=>`<div class="piece" data-c="${i[2]}"><div class="ph"><img loading="lazy" src="${im(i[3])}" alt="${i[1]}"></div><h3>${i[1]}</h3><p>${i[4]}</p><div class="two"><a href="${TJ.ask(i)}" target="_blank" rel="noopener">Ask us</a><a href="design-your-own.html?piece=${i[0]}">Make it yours</a></div></div>`;
 $('#rail').innerHTML=pick.map(c=>card(TJ.items.find(i=>i[0]===c))).join('');
 $('#ig').innerHTML=[11,22,38,66,85,81].map(n=>`<a href="${TJ.insta}" target="_blank" rel="noopener" aria-label="View on Instagram"><img loading="lazy" src="${im(n)}" alt=""></a>`).join('');
+
+/* private consultation */
+$('#cT').innerHTML=TJ.looking.map(o=>`<option>${o}</option>`).join('');
+$('#cW').innerHTML=TJ.times.map(o=>`<option>${o}</option>`).join('');
+$('#cf').onsubmit=e=>{e.preventDefault();open(TJ.waLink(`Hi TRU JEWELS, I'm ${$('#cN').value.trim()}.\n• Looking for: ${$('#cT').value}\n• Preferred time to talk: ${$('#cW').value}\nCould we talk?`),'_blank')};
 
 $$('[data-wa]').forEach(a=>{a.href=TJ.waLink(a.dataset.wa);a.target='_blank';a.rel='noopener'});
 const nv=$('#nav'),tog=o=>{nv.classList.toggle('open',o);$('.menu').setAttribute('aria-expanded',nv.classList.contains('open'))};
