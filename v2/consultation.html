@@ -219,49 +219,126 @@ footer{background:#1d120c;color:#b8a491;padding:36px 6vw;display:flex;justify-co
  footer{padding:28px 90px 32px 22px}
 }
 
+/* ---------- v2: calmer, one idea per screen ---------- */
+[hidden]{display:none!important}
+@view-transition{navigation:auto}
+header{view-transition-name:hdr}
 nav a[aria-current]{color:var(--bronze)}
-.pagehead{padding:76px 6vw 34px;text-align:center}
-.pagehead h1{font-size:clamp(38px,4.6vw,68px);line-height:1}
-.pagehead p{color:var(--mut);max-width:520px;margin:18px auto 0;line-height:1.65;font-size:15px}
-.chips{position:sticky;top:var(--hh,84px);z-index:10;background:var(--ivory);display:flex;justify-content:center;gap:10px;padding:14px 6vw;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+h1{font-size:clamp(40px,4.6vw,68px);line-height:1.02}
+.btn{padding:16px 30px}
+.lnk{font-size:15px;font-weight:400;border-bottom:1px solid var(--sand);padding:6px 0 4px;transition:.25s}
+.lnk:hover{border-color:var(--olive);color:var(--olive)}
+.mid{text-align:center}
+.mid h2{margin-bottom:52px}
+/* loading */
+.load{position:fixed;inset:0;z-index:100;background:var(--moss);display:grid;place-items:center;text-align:center;pointer-events:none;animation:lout .9s 2.5s var(--ease) forwards}
+.seen .load{display:none}
+.load svg{display:block;width:132px;height:auto;margin:0 auto 26px;overflow:visible}
+.load .ln{fill:none;stroke:#e0bd9b;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.5,.1,.3,1) forwards}
+.load .rb{stroke-width:6.5;stroke:#d9b492;animation-duration:2s}
+.load .fl{fill:#d9b492;opacity:0;animation:lin .8s 1.15s ease forwards}
+.load b{display:block;font:400 19px Cinzel,serif;letter-spacing:.4em;margin-right:-.4em;color:#e0bd9b;opacity:0;animation:lin 1s .8s ease forwards}
+.load i{display:block;font:italic 400 18px "Cormorant Garamond",serif;color:#d8bdb0;margin-top:10px;opacity:0;animation:lin 1s 1.15s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes lin{to{opacity:1}}
+@keyframes lout{to{opacity:0;visibility:hidden}}
+html:not(.seen) .media img{animation-delay:2.3s}
+html:not(.seen) .copy>*{animation:rise 1.1s 2.6s var(--ease) both}
+html:not(.seen) .copy>*+*{animation-delay:2.72s}html:not(.seen) .copy>*+*+*{animation-delay:2.84s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* home */
+.copy{gap:30px}
+.acts{align-items:center;gap:28px}
+.homes{background:var(--moss);padding:104px 0 112px}
+.homes h2{text-align:center;padding:0 6vw;margin-bottom:52px}
+.own2{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;padding-top:0}
+.own2 .ph{aspect-ratio:1/1;overflow:hidden}
+.own2 p{max-width:420px;line-height:1.7;color:var(--mut);font-size:16px;margin:22px 0 32px}
+.solo{display:block;padding:0}
+.solo form{max-width:560px;margin:0 auto;padding:112px 24px}
+.solo h2{margin-bottom:10px}.solo .eb,.solo h2,.solo .nt{text-align:center}
+/* form labels a little larger than on the first version */
+.consult label,.consult .eb{font-size:12px;letter-spacing:.2em}
+/* designs */
+.pagehead{padding:72px 6vw 30px;text-align:center}
+.pagehead p{color:var(--mut);max-width:520px;margin:16px auto 0;line-height:1.65;font-size:15px}
+.chips{position:sticky;top:var(--hh,98px);z-index:10;background:var(--ivory);display:flex;justify-content:center;gap:30px;padding:0 6vw;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--line);border-radius:99px;padding:11px 18px;font-size:14px;font-weight:400;transition:.25s}
-.chips button:hover{border-color:var(--olive)}
-.chips button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--ivory)}
-#all{padding-top:40px;scroll-margin-top:calc(var(--hh,84px) + 60px)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 22px}
-.piece[hidden]{display:none}
-.more{text-align:center;margin-top:34px}
-.edit h2{line-height:1.02}
-@media(min-width:901px){.edit+.consult .ph{order:2}}
-.builder{padding-top:72px}
-.top h1{font-size:clamp(38px,4.6vw,68px);line-height:1}
-.from{display:flex;align-items:center;gap:16px;width:max-content;max-width:100%;margin:26px auto 0;background:var(--ivory);border-radius:14px;padding:10px 22px 10px 10px;text-align:left;font-size:15px}
-.from[hidden]{display:none}
-.from img{width:60px;height:60px;border-radius:10px;flex:none}
+.chips button{flex:none;padding:17px 0 15px;font-size:15px;font-weight:400;color:var(--mut);border-bottom:2px solid transparent;transition:.25s}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed=true]{color:var(--olive);border-color:var(--olive)}
+#all{padding-top:44px;scroll-margin-top:var(--hh,98px)}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:46px 22px}
+.pc{display:block;text-align:left;width:100%}
+.pc .ph{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--paper)}
+.pc img{transition:transform 1.2s var(--ease)}.pc:hover img{transform:scale(1.04)}
+.pc .nm{display:block;font:400 20px/1.15 "Cormorant Garamond",serif;margin-top:14px}
+html:has(dialog[open]){overflow:hidden}
+dialog{margin:auto;border:0;padding:0;width:min(940px,92vw);max-height:92svh;background:var(--ivory);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{display:grid;grid-template-columns:1fr 1fr;animation:rise .5s var(--ease)}
+dialog::backdrop{background:rgba(29,18,12,.6)}
+dialog .ph{aspect-ratio:4/5;background:var(--paper)}
+dialog .in{padding:56px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+dialog h2{font-size:clamp(30px,3vw,42px);line-height:1.05}
+dialog p{color:var(--mut);line-height:1.65;font-size:15px}
+dialog .btn{margin-top:8px}dialog .btn:first-of-type{margin-top:20px}
+dialog small{font-size:13px;color:var(--mut);margin-top:12px}
+dialog .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--ivory);font-size:26px;font-weight:300;line-height:1;z-index:2}
+/* design your own */
+.builder{padding-top:72px;background:var(--ivory)}
+.panel,.own{background:var(--paper)}
+.top{margin-bottom:40px}
+.ways{display:grid;grid-template-columns:1fr 1fr;max-width:560px;margin:32px auto 0;border:1px solid var(--line)}
+.ways button{padding:16px 10px;font-size:15px;font-weight:400;transition:.25s}
+.ways button[aria-pressed=true]{background:var(--olive);color:var(--ivory)}
+.from{display:flex;align-items:center;gap:16px;width:max-content;max-width:100%;margin:0 auto 26px;text-align:left;font-size:15px}
+.from img{width:60px;height:60px;flex:none}
 .from b{display:block;font-weight:400}.from small{font-size:13px;color:var(--mut)}
-#own{scroll-margin-top:calc(var(--hh,84px) + 20px)}
-.consult h1{font-size:clamp(38px,4.6vw,68px);line-height:1}.consult h1 em{color:#e3c3a8}
-footer nav{letter-spacing:0;text-transform:none;font-size:14px;font-weight:300}
+.own{margin:0 auto;max-width:640px;grid-template-columns:1fr;gap:22px;text-align:center;padding:40px}
+.own .drop{text-align:left}
+#journey{padding-top:0}#journey .head{display:block;text-align:center}
+/* consultation */
+.faq{padding-top:116px}
+.faq dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin-top:14px;font-size:15px;line-height:1.6;max-width:62ch}
+.faq dt{font-weight:400;color:var(--bronze)}.faq dd{color:var(--mut)}
+/* footer */
+footer{display:grid;justify-items:center;justify-content:center;gap:26px;padding:64px 6vw 40px;text-align:center}
+footer .w{font:400 17px Cinzel,serif;letter-spacing:.34em;margin-right:-.34em;color:var(--sand)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;letter-spacing:0;text-transform:none;font-size:15px;font-weight:300}
+footer nav a:hover,footer nav a[aria-current]{color:var(--ivory)}
+footer small{font-size:13px;line-height:1.7}
 @media(max-width:1100px) and (min-width:901px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
- .pagehead{padding:48px 22px 24px}.builder{padding-top:48px}
- .chips{justify-content:flex-start;padding:12px 22px;gap:8px}
- #all{padding-top:28px}
- .grid{grid-template-columns:1fr 1fr;gap:32px 12px}
- .grid .piece h3{font-size:18px}.grid .piece p{font-size:13px}
- .grid .two{grid-template-columns:1fr}.grid .two>*+*{border-left:0;border-top:1px solid var(--line)}
- footer nav{display:flex;position:static;background:none;border:0;padding:0;flex-direction:row;flex-wrap:wrap;gap:4px 20px}
+ .mid h2,.homes h2{margin-bottom:32px}
+ .media{height:50svh}.copy{padding:38px 22px 64px;gap:22px;text-align:center;align-items:center}
+ .acts{justify-content:center;flex-direction:column;gap:18px;width:100%}.acts .btn{flex:none;width:100%}
+ .homes{padding:76px 0 82px}
+ .own2{grid-template-columns:1fr;gap:34px;text-align:center}.own2 p{margin:16px auto 28px}
+ .solo form{padding:80px 22px}
+ .pagehead{padding:46px 22px 18px}
+ .chips{justify-content:flex-start;padding:0 22px;gap:26px}
+ #all{padding-top:26px}
+ .grid{grid-template-columns:1fr 1fr;gap:30px 12px}.pc .nm{font-size:18px;margin-top:11px}
+ dialog{width:100vw;max-width:100vw;max-height:94svh;margin:auto 0 0}
+ dialog[open]{grid-template-columns:1fr}
+ dialog .ph{aspect-ratio:1/1;max-height:50svh;width:100%}
+ dialog .in{padding:26px 22px 34px;gap:8px;text-align:center}dialog .btn:first-of-type{margin-top:14px}
+ .builder{padding:46px 14px 78px}.sum .ph{display:none}.own{padding:28px 18px}
+ .ways{margin-top:26px}
+ .faq{padding-top:78px}
+ footer nav{display:flex;position:static;background:none;border:0;padding:0;flex-direction:row}
  footer nav a{border:0;padding:8px 0}
 }
+@media(prefers-reduced-motion:reduce){.load{display:none}html:not(.seen) .copy>*,.media img,.row{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
 </style>
+<script>try{if(sessionStorage.tj)document.documentElement.classList.add('seen');sessionStorage.tj=1}catch(e){document.documentElement.classList.add('seen')}</script>
 </head>
 <body>
 <svg style="display:none"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol></svg>
 
 <header><div class="bar">
   <button class="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
-  <nav id="nav"><a href="designs.html">All Designs</a><a href="design-your-own.html">Design Your Own</a><a href="consultation.html" aria-current=page>Consultation</a></nav>
+  <nav id="nav"><a href="designs.html">Designs</a><a href="design-your-own.html">Design Your Own</a><a href="consultation.html" aria-current=page>Consultation</a></nav>
   <a class="brand" href="./"><img src="../img/monogram.png" alt=""><span>TRU JEWELS</span><small>Luxury you feel</small></a>
   <div class="right"><a class="btn" aria-label="WhatsApp" data-wa="Hi TRU JEWELS, I'd like to know more about your jewellery."><svg><use href="#wa"/></svg><span>WhatsApp</span></a></div>
 </div></header>
@@ -279,38 +356,19 @@ footer nav{letter-spacing:0;text-transform:none;font-size:14px;font-weight:300}
   </form>
 </section>
 
-<section id="guide">
-  <div class="head reveal"><h2>The diamond guide</h2><p>Every TRU JEWELS diamond comes certified. Here is what the certificate tells you.</p></div>
-  <div class="cs reveal">
-    <div><h3>Cut</h3><h4>The sparkle</h4><p>How well a diamond reflects light. A well-cut stone has the most brilliance and fire.</p></div>
-    <div><h3>Colour</h3><h4>The whiteness</h4><p>Graded D to Z. The less colour, the more light passes through the stone.</p></div>
-    <div><h3>Clarity</h3><h4>The purity</h4><p>Tiny marks inside the stone. Most are invisible to the eye.</p></div>
-    <div><h3>Carat</h3><h4>The size</h4><p>The weight of the diamond. The right shape can make it look bigger.</p></div>
-  </div>
-  <div class="vs reveal">
-    <div><h3>Natural diamonds</h3><ul><li>Formed in the earth over billions of years</li><li>Rare, with heritage value</li><li>Ideal for heirlooms and solitaires</li></ul></div>
-    <div><h3>Lab-grown diamonds</h3><ul><li>Same sparkle, chemistry and hardness</li><li>A larger look for the same budget</li><li>Ideal for everyday and statement pieces</li></ul></div>
-  </div>
-</section>
-
 <section class="faq" id="faq">
   <h2>Good to know</h2>
   <div>
-    <details open><summary>How do I get a price?</summary><p>Every piece is made to order. The price depends on your gold purity, stones and size, so we share a personal quote on WhatsApp.</p></details>
+    <details><summary>How do I get a price?</summary><p>Every piece is made to order. The price depends on your gold purity, stones and size, so we share a personal quote on WhatsApp.</p></details>
     <details><summary>Can you recreate a design I've seen?</summary><p>Yes. Send us a photo or sketch on WhatsApp and we'll suggest how to make it yours.</p></details>
     <details><summary>Is the gold hallmarked and are the diamonds certified?</summary><p>Yes. All our jewellery is certified and hallmarked.</p></details>
     <details><summary>Do you deliver outside my city?</summary><p>Yes, we deliver across India.</p></details>
+    <details><summary>What do cut, colour, clarity and carat mean?</summary><dl><dt>Cut</dt><dd>How well a diamond reflects light. A well-cut stone has the most brilliance and fire.</dd><dt>Colour</dt><dd>Graded D to Z. The less colour, the more light passes through the stone.</dd><dt>Clarity</dt><dd>Tiny marks inside the stone. Most are invisible to the eye.</dd><dt>Carat</dt><dd>The weight of the diamond. The right shape can make it look bigger.</dd></dl></details>
+    <details><summary>Natural or lab-grown diamonds?</summary><dl><dt>Natural</dt><dd>Formed in the earth over billions of years. Rare, with heritage value. Ideal for heirlooms and solitaires.</dd><dt>Lab-grown</dt><dd>Same sparkle, chemistry and hardness. A larger look for the same budget. Ideal for everyday and statement pieces.</dd></dl></details>
   </div>
 </section>
 
-<div class="edit">
-  <div class="ph"><img loading="lazy" src="../img/003.webp" alt="Pink sapphire and diamond choker"></div>
-  <div class="t reveal"><blockquote>“True luxury whispers. It never needs to announce itself.”</blockquote>
-    <p>From timeless classics to modern custom designs, we create fine jewellery made with precision, purity and elegance, just for you.</p></div>
-</div>
-
-<footer><span>© TRU JEWELS</span><nav aria-label="Pages"><a href="designs.html">All Designs</a><a href="design-your-own.html">Design Your Own</a><a href="consultation.html" aria-current=page>Consultation</a></nav><span>Diamonds, Kundan, Polki and Gemstones</span></footer>
-<a class="float" data-wa="Hi TRU JEWELS!" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
+<footer><span class="w">TRU JEWELS</span><nav aria-label="Pages"><a href="designs.html">Designs</a><a href="design-your-own.html">Design Your Own</a><a href="consultation.html" aria-current=page>Consultation</a><a href="https://www.instagram.com/trujewels_/" target="_blank" rel="noopener">Instagram</a><a data-wa="Hi TRU JEWELS!">WhatsApp</a></nav><small>Certified and hallmarked · Delivered across India<br>© TRU JEWELS</small></footer>
 
 <script>
 window.TJ = {
