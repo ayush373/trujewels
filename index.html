@@ -188,7 +188,6 @@ footer{background:#1d120c;color:#b8a491;padding:36px 6vw;display:flex;justify-co
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
 <svg style="display:none"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></symbol></svg>
 
 <header><div class="bar">
@@ -294,7 +293,122 @@ footer{background:#1d120c;color:#b8a491;padding:36px 6vw;display:flex;justify-co
 <footer><span>© TRU JEWELS</span><span>Diamonds, Kundan, Polki and Gemstones</span></footer>
 <a class="float off" data-wa="Hi TRU JEWELS!" aria-label="Chat on WhatsApp"><svg><use href="#wa"/></svg></a>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+// Shared data for all TRU JEWELS concepts. No prices anywhere: every piece leads to WhatsApp.
+window.TJ = {
+  wa: "919552266449",
+  insta: "https://www.instagram.com/trujewels_/",
+  tagline: "Where luxury takes its purest form",
+  about: "A bespoke jewellery studio crafting personalised diamond, gold and gem jewellery that reflects your style and story. From timeless classics to modern custom designs, we create fine jewellery made with precision, purity and elegance, just for you.",
+  promises: ["Diamonds", "Kundan", "Polki", "Gemstones", "22K · 18K · 14K Gold", "Natural & Lab-Grown", "Certified & Hallmarked", "Pan-India Delivery"],
+  cats: [
+    { id: "solitaire", name: "Solitaires", img: 101 },
+    { id: "rings", name: "Rings", img: 56 },
+    { id: "earrings", name: "Earrings", img: 81 },
+    { id: "necklace", name: "Necklaces", img: 85 },
+    { id: "bracelet", name: "Bracelets & Bangles", img: 27 },
+    { id: "men", name: "Men's Craft", img: 73 },
+  ],
+  // code, name, category, image, note
+  items: [
+    ["TJ-S01", "Cushion Cut Solitaire", "solitaire", 101, "18KT / 14KT gold · natural or lab-grown"],
+    ["TJ-S02", "Solitaire Trio", "solitaire", 10, "Oval, cushion & round brilliant"],
+    ["TJ-S03", "Round Brilliant Ring", "solitaire", 43, "A stone that catches every ray"],
+    ["TJ-S04", "Solitaire Studs", "earrings", 7, "Pear & oval drops"],
+    ["TJ-N01", "Pink Sapphire Diamond Choker", "necklace", 3, "Brilliance and blush"],
+    ["TJ-N02", "Polki Emerald Bridal Necklace", "necklace", 85, "Uncut diamonds, emerald drops"],
+    ["TJ-N03", "Kundan Ruby Choker", "necklace", 80, "Kundan with ruby & pearl"],
+    ["TJ-N04", "Emerald Heritage Necklace", "necklace", 62, "Polki with emerald centre"],
+    ["TJ-N05", "Pearl Layered Choker", "necklace", 38, "Five strands, diamond pendant"],
+    ["TJ-N06", "Emerald Diamond Choker", "necklace", 44, "Emerald centre, diamond line"],
+    ["TJ-N07", "Amethyst & Emerald Collar", "necklace", 64, "Gemstone statement"],
+    ["TJ-N08", "Polki Pearl Necklace", "necklace", 52, "Polki with pearl fringe"],
+    ["TJ-N09", "Ruby Temple Set", "necklace", 11, "Necklace with matching earrings"],
+    ["TJ-N10", "Sapphire Collar", "necklace", 66, "Sapphire, emerald & diamond"],
+    ["TJ-E01", "Polki Pearl Drops", "earrings", 81, "Kundan, ruby & pearl edge"],
+    ["TJ-E02", "Emerald Jhumka", "earrings", 19, "Diamond jhumka, emerald tips"],
+    ["TJ-E03", "Diamond Studs Edit", "earrings", 28, "Halo & cluster studs"],
+    ["TJ-E04", "Polki Drop Earrings", "earrings", 50, "Polki with ruby accents"],
+    ["TJ-E05", "Polki Diamond Drops", "earrings", 40, "Rose-cut drop with choker"],
+    ["TJ-R01", "Stacking Diamond Rings", "rings", 56, "Everyday stack"],
+    ["TJ-R02", "Green Tourmaline Ring", "rings", 22, "With diamond studs"],
+    ["TJ-R03", "Polki Cocktail Ring", "rings", 84, "Uncut diamond bloom"],
+    ["TJ-R04", "Diamond Band Stack", "rings", 20, "Yellow gold bands"],
+    ["TJ-R05", "Rose Cut Ring", "rings", 87, "Statement ring"],
+    ["TJ-R06", "Everyday Rings", "rings", 103, "Minimal gold & diamond"],
+    ["TJ-B01", "Kundan Bangles", "bracelet", 36, "Jewellery for every day"],
+    ["TJ-B02", "Diamond Bangle Stack", "bracelet", 27, "Mixed-metal bangles"],
+    ["TJ-B03", "Polki Bangle", "bracelet", 21, "Uncut diamond kada"],
+    ["TJ-B04", "Emerald Kada", "bracelet", 30, "Polki with emerald beads"],
+    ["TJ-B05", "Tennis Bracelet", "bracelet", 94, "Diamond line bracelet"],
+    ["TJ-B06", "Diamond Bracelet Set", "bracelet", 71, "Bracelet, ring & studs"],
+    ["TJ-B07", "Tennis & Emerald Lines", "bracelet", 95, "Line bracelets"],
+    ["TJ-M01", "Men's Diamond Band", "men", 4, "22KT / 18KT / 14KT, your choice of diamonds"],
+    ["TJ-M02", "Men's Diamond Bracelet", "men", 73, "Pavé line bracelet"],
+    ["TJ-M03", "Men's Bands", "men", 41, "Two-tone bands"],
+  ],
+  waLink(text) { return "https://wa.me/" + this.wa + "?text=" + encodeURIComponent(text); },
+  ask(item) { return this.waLink(`Hi TRU JEWELS, I'm interested in the ${item[1]} (${item[0]}). Could you share the details and price?`); },
+};
+
+</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), im=n=>`img/${String(n).padStart(3,'0')}.webp`;
+
+/* moving images: list is doubled so the loop is seamless */
+const homes=[4,101,20,56,10,27,103,71,94,36];
+$('#homes').innerHTML=[...homes,...homes].map((n,i)=>`<div${i>=homes.length?' aria-hidden="true"':''}><img src="${im(n)}" alt=""></div>`).join('');
+
+$('#cats').innerHTML=TJ.cats.map(c=>`<a class="cat reveal" href="${TJ.waLink(`Hi TRU JEWELS, please share your ${c.name} designs.`)}" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="${im(c.img)}" alt=""></div><h3>${c.name}</h3></a>`).join('');
+
+const pick=["TJ-S01","TJ-N01","TJ-E01","TJ-B05","TJ-N05","TJ-R02","TJ-M01","TJ-N06"];
+const kind={solitaire:'Ring',rings:'Ring',earrings:'Earrings',necklace:'Necklace',bracelet:'Bracelet / Bangle',men:"Men's Band"};
+$('#rail').innerHTML=pick.map(c=>TJ.items.find(i=>i[0]===c)).map(i=>`<div class="piece"><div class="ph"><img loading="lazy" src="${im(i[3])}" alt="${i[1]}"></div><h3>${i[1]}</h3><p>${i[4]}</p><div class="two"><a href="${TJ.ask(i)}" target="_blank" rel="noopener">Ask us</a><button data-make="${i[0]}">Make it yours</button></div></div>`).join('');
+
+$('#ig').innerHTML=[11,22,38,66,85,81].map(n=>`<a href="${TJ.insta}" target="_blank" rel="noopener" aria-label="View on Instagram"><img loading="lazy" src="${im(n)}" alt=""></a>`).join('');
+
+/* design your own */
+const I={ring:'<circle cx="17" cy="21" r="10"/><path d="M13 11l4-6 4 6z"/>',ear:'<circle cx="17" cy="7" r="3"/><path d="M17 10v4M11 20a6 6 0 0 0 12 0l-6-6z"/>',neck:'<path d="M5 5c0 12 24 12 24 0"/><path d="M17 16l-3 4 3 5 3-5z"/>',brace:'<ellipse cx="17" cy="17" rx="13" ry="7"/><ellipse cx="17" cy="17" rx="9" ry="4"/>',pend:'<path d="M17 3v8"/><circle cx="17" cy="20" r="7"/><circle cx="17" cy="20" r="3"/>',band:'<circle cx="17" cy="17" r="12"/><circle cx="17" cy="17" r="8"/>'};
+const Q=[
+ {k:'piece',t:'What are we creating?',o:[['Ring','Solitaire, band or cocktail',I.ring,101],['Earrings','Studs, drops or jhumkas',I.ear,81],['Necklace','Choker, layered or bridal',I.neck,44],['Bracelet / Bangle','Tennis, kada or bangles',I.brace,27],['Pendant','Everyday to statement',I.pend,103],["Men's Band",'Rings and bracelets',I.band,4]]},
+ {k:'metal',t:'Choose your gold',o:[['Yellow Gold','Warm and classic','#E2B865'],['Rose Gold','Soft and romantic','#E7B19A'],['White Gold','Cool and modern','#E4E4E4']],sub:{k:'purity',t:'Purity',o:['22KT','18KT','14KT','Help me choose']}},
+ {k:'stone',t:'Choose your stones',o:[['Natural Diamonds','Certified, heirloom value'],['Lab-grown Diamonds','Same sparkle, gentler value'],['Polki / Kundan','Uncut, traditional'],['Emerald','Deep green'],['Ruby','Rich red'],['Sapphire','Blue or pink'],['Help me choose',"We'll suggest options"]]},
+ {k:'shape',t:'Pick a shape',o:[['Round'],['Oval'],['Cushion'],['Pear'],['Princess'],['Emerald cut'],['Marquise'],['Heart'],['Help me choose']]},
+ {k:'occasion',t:'What is the occasion?',o:[['Engagement'],['Wedding'],['Anniversary'],['Gift'],['Everyday'],['Just for me']],note:true}
+];
+const S={piece:'Ring',metal:'Yellow Gold',purity:'18KT',stone:'Natural Diamonds',shape:'Cushion',occasion:'Engagement',note:'',base:null};
+let step=0;
+const opt=(k,o)=>`<button class="o" data-k="${k}" data-v="${o[0]}">${o[2]?(o[2][0]==='<'?`<svg viewBox="0 0 34 34">${o[2]}</svg>`:`<span class="sw" style="background:${o[2]}"></span>`):''}<b>${o[0]}</b>${o[1]?`<small>${o[1]}</small>`:''}</button>`;
+$('#prog').innerHTML=Q.map(()=>'<i></i>').join('');
+$('#qs').innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><small class="n">Step ${i+1} of ${Q.length}</small><h3>${q.t}</h3><div class="opts">${q.o.map(o=>opt(q.k,o)).join('')}</div>${q.sub?`<div class="sub">${q.sub.t}</div><div class="opts">${q.sub.o.map(v=>opt(q.sub.k,[v])).join('')}</div>`:''}${q.note?`<label class="sub" for="note">Anything else? (optional)</label><textarea id="note" placeholder="Ring size, a design you love, your timeline…"></textarea>`:''}</div>`).join('');
+
+function sync(){
+ $$('.o').forEach(b=>{const on=S[b.dataset.k]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $$('.q').forEach(q=>q.classList.toggle('on',+q.dataset.i===step));
+ $$('#prog i').forEach((p,i)=>p.classList.toggle('on',i<=step));
+ $('#bk').disabled=step===0;$('#nx').textContent=step===Q.length-1?'Done':'Next';
+ $('#sImg').src=im(S.base?S.base[3]:Q[0].o.find(o=>o[0]===S.piece)[3]);
+ const rows=[...(S.base?[['Inspired by',S.base[1]]]:[]),['Piece',S.piece],['Gold',S.purity==='Help me choose'?`${S.metal}, purity to discuss`:`${S.purity} ${S.metal}`],['Stones',S.stone],['Shape',S.shape],['Occasion',S.occasion]];
+ $('#sDl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+ $('#sGo').href=TJ.waLink(`Hi TRU JEWELS, I'd like to design a custom piece:\n${rows.map(r=>`• ${r[0]}: ${r[1]}${r[0]==='Inspired by'?` (${S.base[0]})`:''}`).join('\n')}${S.note?`\n• Notes: ${S.note}`:''}\nCould you share designs and a quote?`);
+}
+$$('.o').forEach(b=>b.onclick=()=>{if(b.dataset.k==='piece')S.base=null;S[b.dataset.k]=b.dataset.v;sync()});
+$('#note').oninput=e=>{S.note=e.target.value;sync()};
+const toPanel=()=>{const t=$('.panel').getBoundingClientRect().top;if(t<60)scrollBy({top:t-90,behavior:'smooth'})};
+$('#nx').onclick=()=>{if(step<Q.length-1){step++;sync();toPanel()}else $('#sum').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#bk').onclick=()=>{if(step>0){step--;sync();toPanel()}};
+/* "Make it yours" on a piece opens the builder based on that piece */
+$$('[data-make]').forEach(b=>b.onclick=()=>{S.base=TJ.items.find(i=>i[0]===b.dataset.make);S.piece=kind[S.base[2]];step=1;sync();$('.bwrap').scrollIntoView({behavior:'smooth'})});
+sync();
+
+$$('[data-wa]').forEach(a=>{a.href=TJ.waLink(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const nv=$('#nav'),tog=o=>{nv.classList.toggle('open',o);$('.menu').setAttribute('aria-expanded',nv.classList.contains('open'))};
+$('.menu').onclick=()=>tog();nv.onclick=()=>tog(false);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.documentElement.classList.add('js');
+$$('.reveal').forEach(el=>io.observe(el));
+/* green button appears once the opening screen is scrolled past */
+new IntersectionObserver(e=>$('.float').classList.toggle('off',e[0].isIntersecting)).observe($('.hero'));
+</script>
 </body>
 </html>
