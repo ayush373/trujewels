@@ -350,37 +350,28 @@ header .right{grid-column:3;grid-row:1}header>.wm{grid-column:2;grid-row:1}heade
 .sv sup{font-size:10px;margin-left:3px}
 .lt{color:#fff!important;text-shadow:0 0 14px rgba(20,8,5,.45)}
 .home header{position:fixed;left:0;right:0;background:none;pointer-events:none}.home header>*>*,.home header .wm{pointer-events:auto}
-.home header:before{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(var(--ivory) 45%,transparent);opacity:0;transition:opacity .3s;z-index:-1}
-.home header.veil:before{opacity:1}
-.home header>.wm{grid-area:auto;position:absolute;left:50%;top:32px;font-size:clamp(46px,10.6vw,176px);letter-spacing:-.01em;transform-origin:0 0;translate:0 0}
+.home header>.wm{grid-area:auto;position:absolute;left:50%;top:32px;font-size:clamp(40px,5.6vw,104px);letter-spacing:-.01em;transform-origin:0 0;translate:0 0}
 /* opening */
 .opening{position:relative}
-.opening p{position:absolute;left:0;right:0;top:calc(var(--wy,20svh) + clamp(46px,10.6vw,176px)*.78);text-align:center;font:italic 400 clamp(19px,1.7vw,26px) "Cormorant Garamond",serif;color:var(--soft)}
-.opening .card{margin-top:0;padding-top:54svh}
-.opening .pin{height:215svh}
-.opening .im{position:sticky;top:0;height:100svh;clip-path:inset(0 var(--cx,8vw) 0 var(--cx,8vw) round var(--cr,20px));overflow:hidden}
-.opening .im img{position:absolute;left:0;top:0;width:100%;height:max(122svh,95.4vw);object-position:50% 50%;will-change:transform}
+.opening p{position:absolute;left:0;right:0;top:calc(var(--wy,24.7svh) + clamp(40px,5.6vw,104px)*.72);text-align:center;font:italic 400 clamp(19px,1.7vw,26px) "Cormorant Garamond",serif;color:var(--soft)}
+.opening .card{margin-top:0;padding:420px 0 0}
+.opening .im{height:calc(122svh - 40px);margin:20px;border-radius:16px;overflow:hidden;transform:scale(.8436);transform-origin:50% 390px;will-change:transform}
+.opening .im img{object-position:50% 68%}
 /* the name is drawn twice, maroon and white, and each copy is cut exactly where the photo's edge passes */
 .wm .m,.wm .l{display:block;padding:.12em .3em .3em;margin:-.12em -.3em -.3em}
 .wm .l{position:absolute;left:0;top:0;color:#fff;clip-path:inset(100% 0 0);text-shadow:0 0 .22em rgba(20,8,5,.35)}
-.wm i,.giant i{display:inline-block;font-style:normal}
-.giant{overflow:hidden;padding:.05em 0 .22em;margin-bottom:0!important}
-.up{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .06em .16em 0;margin:-.08em -.06em -.16em 0}.up>span{display:inline-block}
-.js .up>span,.js .giant i{transform:translateY(118%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*55ms)}
-.js .in .up>span,.js .up.in>span,.js .giant.in i{transform:none}
-@keyframes rise{from{transform:translateY(125%)}}
-@keyframes cardup{from{transform:translateY(46svh)}}
-.wm i{animation:rise 1.25s calc(var(--d,.15s) + var(--i)*60ms) cubic-bezier(.2,.8,.2,1) backwards}
-.opening .card{animation:cardup 1.5s calc(var(--d,.15s) + .25s) cubic-bezier(.2,.8,.2,1) backwards}
-.opening p span{display:inline-block;animation:fadein 1.2s calc(var(--d,.15s) + .9s) ease backwards}@keyframes fadein{from{opacity:0;transform:translateY(12px)}}
+/* measured from the reference: photo up 145px and in, the name in just after */
+.home .wm{animation:in .75s calc(var(--d,.1s) + .15s) cubic-bezier(.44,0,.56,1) backwards}@keyframes in{from{opacity:0}}
+.opening .card{animation:cardup .8s var(--d,.1s) cubic-bezier(.25,.6,.25,1) backwards}@keyframes cardup{from{opacity:0;transform:translateY(145px)}}
+.opening p span{display:inline-block;animation:fadein 1.2s calc(var(--d,.15s) + .9s) ease backwards}@keyframes fadein{from{opacity:0;filter:blur(8px);transform:translateY(10px)}}
 html:not(.seen) body{--d:2.6s}
-/* photos open upwards, settle, then drift inside their frame while the page moves */
-.js .veilup{clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.35s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--n,0)*110ms)}
-.js .veilup.in{clip-path:inset(0 0 0 0 round var(--r))}
-.dr{scale:1.17;transition:scale 1.9s cubic-bezier(.2,.75,.15,1)!important;will-change:translate}
-.js .veilup:not(.in) .dr{scale:1.45}
-.js .pz .nm,.js .pz small,.js .pz .ht{transition:opacity .8s .5s;}.js .pz:not(.on1) .nm,.js .pz:not(.on1) small,.js .pz:not(.on1) .ht{opacity:0}
-.say span{color:var(--olive);opacity:.26;transition:opacity .35s}.say span.on{opacity:1}
+/* pieces and cards: up 60px and in, .4s, a whole row together */
+.js .rs{opacity:0;transform:translateY(60px);transition:opacity .4s cubic-bezier(.44,0,.56,1),transform .4s cubic-bezier(.44,0,.56,1)}.js .rs.in{opacity:1;transform:none}
+/* statements: each word comes into focus */
+.js .wd .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);transition:opacity 1s,filter 1s,transform 1s;transition-timing-function:cubic-bezier(.25,.6,.3,1);transition-delay:calc(var(--i)*50ms)}
+.js .wd.in .w{opacity:1;filter:none;transform:none}
+/* words over a photo settle down into place */
+.js .dn{opacity:0;transform:translateY(-20px);transition:opacity 1s .25s cubic-bezier(.44,0,.56,1),transform 1s .25s cubic-bezier(.44,0,.56,1)}.js .in .dn{opacity:1;transform:none}
 /* labels, statements */
 .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:400;color:var(--olive);margin-bottom:14px}
 .lab h2{font-size:14px;font-weight:400;letter-spacing:0}
@@ -397,8 +388,8 @@ html:not(.seen) body{--d:2.6s}
 .pz .ph,.pc .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--paper);transform:translateZ(0)}
 .pz button.go{display:block;width:100%;text-align:left}
 .pz .ph{display:block;position:relative}
-.pz img{transition:opacity .9s,transform 2.6s var(--ease)}
-.pz .z{position:absolute;inset:0;opacity:0;transform:scale(1.5)}
+.pz img{transition:opacity .42s ease-out}
+.pz .z{position:absolute;inset:0;opacity:0;transform:scale(2.3)}
 .pz .nm{display:block;font-size:15px;font-weight:400;margin-top:12px}.pz small{display:block;font-size:13px;color:var(--soft);margin-top:3px}
 .ht{position:absolute;right:-8px;bottom:-3px;width:44px;height:44px;display:grid;place-items:center;z-index:2;color:var(--olive)}
 .pz .nm,.pz small,.pg .nm{padding-right:34px}.pg .ht{bottom:auto;top:calc(100% - 34px)}
@@ -406,12 +397,12 @@ html:not(.seen) body{--d:2.6s}
 .ht[aria-pressed=true] svg{fill:var(--olive)}
 .arr{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .arr button{width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--olive);font-size:18px;transition:.25s}.arr button:hover{background:var(--olive);color:#fff}.arr button:disabled{opacity:.4;pointer-events:none}
-@media(hover:hover){.pz:hover .z{opacity:1;transform:scale(2.3)}}.pz.on .z{opacity:1;transform:scale(2.3)}
+@media(hover:hover){.pz:hover .z{opacity:1}}.pz.on .z{opacity:1}
 /* collections */
 .co{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .co a,.big{position:relative;display:block;border-radius:var(--r);overflow:hidden;transform:translateZ(0);color:#fff}
 .co a{aspect-ratio:1/1}
-@media(hover:hover){.co a:hover .dr,a.big:hover .dr{scale:1.23}}
+.co img,.big img{transition:transform .38s cubic-bezier(.3,1.2,.5,1)}@media(hover:hover){.co a:hover img,a.big:hover img{transform:scale(1.04)}}
 .co a:after,.big:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(26,10,6,.62))}
 .co h3,.big h2,.big .cap{position:absolute;z-index:1;bottom:clamp(16px,1.8vw,28px)}
 .co h3{left:0;right:0;text-align:center;font-size:clamp(20px,2vw,30px)}
@@ -472,10 +463,10 @@ header .mo{display:none}
  header .right{gap:4px}header .right .wa{display:none}header .menu{display:block;order:3;padding:18px 11px}header .menu i{background:currentColor}
  header .sv{min-height:44px;padding:0 6px}
  header nav,.home header nav{position:absolute;grid-area:auto;z-index:2;gap:0;align-items:stretch;color:var(--olive);text-shadow:none!important;top:100%;left:0;right:0;background:var(--ivory);padding:6px 22px 20px}header nav a{font-size:18px}header nav a[aria-current]{border-bottom:1px solid var(--line)}
- .home header>.wm{top:29px;font-size:12.6vw}
+ .home header>.wm{top:29px;font-size:11vw}
  .home header.menuon{background:var(--ivory)}.menuon .lt{color:var(--olive)!important;text-shadow:none}
  .opening p{top:calc(var(--wy,20svh) + 11vw)}
- .opening .card{padding-top:46svh}.opening .pin{height:175svh}.opening .im img{object-position:63% 50%}
+ .opening .card{padding-top:51.2svh}.opening .im{height:calc(100svh - 28px);margin:14px}.opening .im img{object-position:63% 50%}
  .facts3{display:grid;grid-template-columns:auto auto;justify-content:space-evenly;text-align:center;font-size:15px;gap:18px 26px}
  .rail3{grid-auto-columns:64%;gap:10px;margin:0 calc(var(--g)*-1);padding:0 var(--g);scroll-padding:0 var(--g)}
  .co{grid-template-columns:1fr 1fr;gap:10px}.co a{aspect-ratio:4/5}.co h3{font-size:18px;padding:0 8px}
@@ -487,7 +478,7 @@ header .mo{display:none}
  .ft{grid-template-columns:1fr 1fr}.ft p{grid-column:1/-1}
  #sd{padding:22px}
 }
-@media(prefers-reduced-motion:reduce){.pz img,.dr{transition:none!important}.wm i,.opening .card,.opening p span{animation:none!important}.js .up>span,.js .giant i{transform:none!important;transition:none}.js .veilup{clip-path:none!important}.say span{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pz img,.co img,.big img{transition:none!important}.home .wm,.opening .card,.opening p span{animation:none!important}.js .rs,.js .dn,.js .wd .w{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}}
 </style>
 <script>try{if(sessionStorage.tj)document.documentElement.classList.add('seen');sessionStorage.tj=1}catch(e){document.documentElement.classList.add('seen')}</script>
 </head>
@@ -499,7 +490,7 @@ header .mo{display:none}
 <div class="right"><button class="sv" aria-haspopup="dialog">Saved<sup>0</sup></button><a class="wa" data-wa="Hi TRU JEWELS!">WhatsApp</a><button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div></header>
 
 <div class="opening"><h1 hidden>TRU JEWELS</h1><p><span>Luxury you feel</span></p>
-  <div class="card"><div class="pin"><div class="im" data-dark><img src="../img/bw-021.webp" fetchpriority="high" alt="Polki and ruby bangle by TRU JEWELS"></div></div></div></div>
+  <div class="card"><div class="im" data-dark><img src="../img/bw-021.webp" fetchpriority="high" alt="Polki and ruby bangle by TRU JEWELS"></div></div></div>
 
 <section class="facts3"><span>Certified</span><span>Hallmarked</span><span>Natural &amp; Lab-grown</span><span>Pan-India delivery</span></section>
 
@@ -645,12 +636,11 @@ function drawSaved(){
 }
 document.addEventListener('click',e=>{const h=e.target.closest('[data-h]'),r=e.target.closest('[data-rm]'),c=h?h.dataset.h:r&&r.dataset.rm;if(!c)return;saved=saved.includes(c)?saved.filter(x=>x!==c):[...saved,c];drawSaved()});
 $('.sv').onclick=()=>$('#sd').showModal();$('#sd .x').onclick=()=>$('#sd').close();$('#sd').onclick=e=>{if(e.target===$('#sd'))$('#sd').close()};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,abc=(t,b='')=>[...t].map((c,i)=>`<i style="--i:${i}">${c===' '?'&nbsp;':c}</i>`).join('');
-$('.giant').innerHTML=abc('TRU JEWELS');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('.giant').classList.add('in');o.disconnect()}},{threshold:.25}).observe($('.giant'));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* gliding scroll for mouse wheels: the page eases to where the wheel points. Touch keeps the phone's own glide. */
 if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  let to=0,at=0,run=0,last=0;const stop=()=>{run=0};
- const step=n=>{if(!run)return;const dt=Math.max(0,Math.min(50,n-last));last=n;if(Math.abs(scrollY-at)>3)return stop();at+=(to-at)*(1-Math.exp(-dt/115));if(Math.abs(to-at)<.6){at=to;run=0}scrollTo({top:at,behavior:'instant'});if(run)requestAnimationFrame(step)};
+ const step=n=>{if(!run)return;const dt=Math.max(0,Math.min(50,n-last));last=n;if(Math.abs(scrollY-at)>3)return stop();at+=(to-at)*(1-Math.exp(-dt/148));if(Math.abs(to-at)<.6){at=to;run=0}scrollTo({top:at,behavior:'instant'});if(run)requestAnimationFrame(step)};
  addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.querySelector('dialog[open]'))return;e.preventDefault();
   if(!run)to=at=scrollY;to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,to+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1)));if(!run){run=1;last=performance.now();requestAnimationFrame(step)}},{passive:false});
  ['pointerdown','keydown','popstate'].forEach(k=>addEventListener(k,stop,true));
@@ -664,43 +654,38 @@ $('#one').innerHTML=pz(piece('TJ-E01'),'68% 72%');
 $$('[data-o]').forEach(b=>b.onclick=()=>location.href='designs.html?piece='+b.dataset.o);
 const rl=$('#rail'),ends=()=>{$('#pv0').disabled=rl.scrollLeft<8;$('#nx0').disabled=rl.scrollLeft>rl.scrollWidth-rl.clientWidth-8};
 $('#pv0').onclick=()=>rl.scrollBy({left:-rl.clientWidth*.8,behavior:'smooth'});$('#nx0').onclick=()=>rl.scrollBy({left:rl.clientWidth*.8,behavior:'smooth'});rl.onscroll=ends;ends();
-/* opening: the photo slides up under the name, fills the screen and holds while it drifts to the bangle; then the name shrinks into the header */
-const wm=$('.wm'),hd=$('header'),im0=$('.opening .im'),ph0=$('.opening .im img'),op=$('.opening'),wide=()=>innerWidth>900,small=()=>wide()?22:17,E=x=>x<0?0:x>1?1:x;
-wm.innerHTML=`<span class="m">${abc('TRU JEWELS')}</span><span class="l">${abc('TRU JEWELS')}</span>`;const wmM=$('.wm .m'),wmL=$('.wm .l');
-/* words that rise, statements that fill with colour, photos that open and drift */
-const split=(el,f)=>{let n=0;const go=x=>[...x.childNodes].forEach(c=>{if(c.nodeType===3){const h=document.createElement('span');h.innerHTML=c.data.split(/( +)/).map(w=>w.trim()?f(w,n++):w).join('');c.replaceWith(...h.childNodes)}else if(c.nodeName!=='BR')go(c)});go(el)};
-const rise=$$('.lab h2,.quote p,.side.tx h2,.band h2,.homes h2,.co h3,.big .cap,.facts3 span,#cf h2');rise.forEach(el=>split(el,(w,i)=>`<span class="up"><span style="--i:${i}">${w}</span></span>`));
-$$('.say').forEach(el=>split(el,w=>`<span>${w}</span>`));const says=[...$$('.say')].map(el=>[el,[...el.querySelectorAll('span')]]);
-$$('.co a,.big,.consult').forEach(el=>el.classList.add('veilup'));$$('.rail3 .ph,#one .ph').forEach(el=>el.classList.add('veilup'));
-$$('.rail3 .ph').forEach((el,i)=>el.style.setProperty('--n',i%4));$$('.co a').forEach((el,i)=>el.style.setProperty('--n',i%(wide()?3:2)));
-const drift=$$('.co a>img,.big>img,.consult>img');drift.forEach(i=>i.classList.add('dr'));
-let wait=[...rise,...$$('.veilup'),...$$('.pz')];
-let W=0,FS=0,T0=0,VH=0;
-const size=()=>{VH=innerHeight;W=wm.offsetWidth;FS=parseFloat(getComputedStyle(wm).fontSize);T0=parseFloat(getComputedStyle(wm).top);op.style.setProperty('--wy',VH*(wide()?.2:.19)+'px');tick()};
+/* opening, from measurements of the reference: the photo grows from 84% to 110% over the first 400px; the name stays put, then shrinks to 40% between 419px and 753px, trailing the scroll by a tenth of a second. Phones use the same shares of the screen */
+const wm=$('.wm'),hd=$('header'),im0=$('.opening .im'),op=$('.opening'),wide=()=>innerWidth>900,E=x=>x<0?0:x>1?1:x;
+wm.innerHTML='<span class="m">TRU JEWELS</span><span class="l">TRU JEWELS</span>';const wmM=$('.wm .m'),wmL=$('.wm .l');
+const split=el=>{let n=0;const go=x=>[...x.childNodes].forEach(c=>{if(c.nodeType===3){const h=document.createElement('span');h.innerHTML=c.data.split(/( +)/).map(w=>w.trim()?`<span class="w" style="--i:${n++}">${w}</span>`:w).join('');c.replaceWith(...h.childNodes)}else if(c.nodeName!=='BR')go(c)});go(el);el.classList.add('wd')};
+$$('.say,.quote p,.homes h2,.side.tx h2').forEach(split);
+$$('.rail3 .pz,#one .pz,.co a,.band .big,.consult').forEach(e=>e.classList.add('rs'));$$('.band h2,.band .cap').forEach(e=>e.classList.add('dn'));
+let wait=[...$$('.rs,.wd')];
+let W=0,FS=0,T0=0,VH=0,e=null,goal=0,t0=0,go=0;const Y0=()=>wide()?203:VH*.247,PX=n=>wide()?n:n/820*VH;
+const size=()=>{VH=innerHeight;W=wm.offsetWidth;FS=parseFloat(getComputedStyle(wm).fontSize);T0=parseFloat(getComputedStyle(wm).top);op.style.setProperty('--wy',Y0()+'px');tick()};
 const items=[...$$('header nav a'),$('.sv'),$('header .wa'),$('.menu')];
+const trail=n=>{e+=(goal-e)*(1-Math.exp(-Math.max(0,Math.min(50,n-t0))/101));t0=n;if(Math.abs(goal-e)<.001){e=goal;go=0}tick();if(go)requestAnimationFrame(trail)};
 function tick(){
- const y=scrollY,vh=VH,top=vh*(wide()?.54:.46),hold=$('.pin').offsetHeight-vh,p=E((y-top-hold)/(vh*.62)),e=1-(1-p)**3,s=1+(small()/FS-1)*e,y0=vh*(wide()?.2:.19);
- const mid=T0+(y0-T0)*(1-e);
+ const y=scrollY,vh=VH;goal=E((y-PX(419))/PX(334));
+ if(e===null||calm)e=goal;else if(!go&&goal!==e){go=1;t0=performance.now();requestAnimationFrame(trail)}
+ const s=1+((wide()?.4:17/FS)-1)*e,mid=T0+(Y0()-T0)*(1-e);
  wm.style.transform=`translate(${-W*s/2}px,${mid-T0-FS*s/2}px) scale(${s})`;
- const k=1-E(y/top);op.style.setProperty('--cx',k*(wide()?8:5)+'vw');op.style.setProperty('--cr',k*22+'px');
- ph0.style.transform=`translateY(${-(ph0.offsetHeight-vh)*E((y-top*.75)/(hold*.92+top*.25))}px) scale(${1+.1*k})`;
- $('.opening p').style.opacity=1-E(y/(top*.1));
+ const z=calm?1.1:.8436+.2564*E(y/PX(400));im0.style.transform=`scale(${z})`;
+ $('.opening p').style.opacity=1-E(y/(vh*.1));
  /* what lies beneath each header item */
- const hh=hd.offsetHeight,D=[...$$('[data-dark]')].map(d=>{const r=d.getBoundingClientRect(),c=d===im0?k*innerWidth*.08:0;return{t:r.top,b:r.bottom,l:r.left+c,r:r.right-c}}).filter(r=>r.b>0&&r.t<vh*.6);
+ const D=[...$$('[data-dark]')].map(d=>{const r=d.getBoundingClientRect();return{t:r.top,b:r.bottom,l:r.left,r:r.right}}).filter(r=>r.b>0&&r.t<vh*.6);
  items.forEach(x=>{const r=x.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;x.classList.toggle('lt',r.width>0&&D.some(d=>cx>d.l&&cx<d.r&&cy>d.t&&cy<d.b))});
  /* the name: white inside the photo, maroon outside, cut on the edge itself */
  const h=FS*s*1.42,a=mid-FS*s*.62,mx=innerWidth/2,g=D.filter(d=>mx>d.l&&mx<d.r&&d.b>a&&d.t<a+h).sort((u,v)=>(Math.min(v.b,a+h)-Math.max(v.t,a))-(Math.min(u.b,a+h)-Math.max(u.t,a)))[0];
  const A=g?E((g.t-a)/h)*100:100,B=g?E((g.b-a)/h)*100:100;
  wmL.style.clipPath=`inset(${A}% 0 ${100-B}% 0)`;
  wmM.style.clipPath=!g||A>=100?'inset(0)':A>0?`inset(0 0 ${100-A}% 0)`:`inset(${B}% 0 0 0)`;
- hd.classList.toggle('veil',y>top+hold&&!D.some(d=>d.t<hh*.7&&d.b>hh*.3));
- /* arrivals, colour and drift */
- wait=wait.filter(el=>{const r=el.getBoundingClientRect();if(r.top>vh*.9&&y+vh<document.documentElement.scrollHeight-4)return true;el.classList.add(el.classList.contains('pz')?'on1':'in');return false});
- says.forEach(([el,w])=>{const r=el.getBoundingClientRect(),n=Math.round(E((vh*.86-r.top)/(vh*.46))*w.length);w.forEach((x,i)=>x.classList.toggle('on',calm||i<n))});
- if(!calm)drift.forEach(i=>{const r=i.parentNode.getBoundingClientRect();if(r.bottom>-80&&r.top<vh+80)i.style.translate=`0 ${(((r.top+r.height/2)-vh/2)/(vh/2+r.height/2)*-7.5).toFixed(2)}%`});
+ /* arrivals */
+ const end=y+vh>=document.documentElement.scrollHeight-4;
+ wait=wait.filter(el=>{const r=el.getBoundingClientRect();if(r.top>vh*(el.classList.contains('rs')?(wide()?.82:.94):.9)&&!end)return true;el.classList.add('in');return false});
 }
-/* one piece at a time leans in by itself */
-if(!calm){let n=-1;setInterval(()=>{const r=rl.getBoundingClientRect(),all=[...$$('.rail3 .pz')];all.forEach(x=>x.classList.remove('on'));if(document.hidden||r.top>innerHeight*.75||r.bottom<80||rl.matches(':hover'))return;const v=all.filter(x=>{const q=x.getBoundingClientRect();return q.left>=-4&&q.right<=innerWidth+4});if(v.length){n=(n+1)%v.length;const c=v[n];c.classList.add('on');if(v.length>2)v[(n+2)%v.length].classList.add('on')}},1900)}
+/* touch screens have no hover, so there one piece at a time cross-fades by itself */
+if(!calm&&!matchMedia('(hover:hover)').matches){let n=-1;setInterval(()=>{const r=rl.getBoundingClientRect(),all=[...$$('.rail3 .pz')];all.forEach(x=>x.classList.remove('on'));if(document.hidden||r.top>innerHeight*.75||r.bottom<80)return;const v=all.filter(x=>{const q=x.getBoundingClientRect();return q.left>=-4&&q.right<=innerWidth+4});if(v.length){n=(n+1)%v.length;v[n].classList.add('on')}},1900)}
 let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}},{passive:true});addEventListener('resize',size);size();if(document.fonts)document.fonts.ready.then(size);addEventListener('load',size);
 drawSaved();
 $$('[data-wa]').forEach(a=>{a.href=TJ.waLink(a.dataset.wa);a.target='_blank';a.rel='noopener'});
