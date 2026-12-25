@@ -478,6 +478,12 @@ header .mo{display:none}
  .ft{grid-template-columns:1fr 1fr}.ft p{grid-column:1/-1}
  #sd{padding:22px}
 }
+/* where the browser can tie motion to the scroll by itself, it does: no script per frame, so nothing freezes on a busy phone. Class sd is set by the script */
+.sd .opening .im{animation:grow linear both;animation-timeline:scroll(root);animation-range:0 400px}@keyframes grow{from{transform:scale(.8436)}to{transform:scale(1.1)}}
+.sd .opening p{animation:tagout linear both;animation-timeline:scroll(root);animation-range:0 10svh}@keyframes tagout{to{opacity:0}}
+@media(max-width:900px){.sd .opening .im{animation-range:0 48.78svh}
+ .sd .home .wm.big1{animation:in .75s calc(var(--d,.1s) + .15s) cubic-bezier(.44,0,.56,1) backwards,shrink linear both;animation-timeline:auto,scroll(root);animation-range:normal,51.1svh 91.83svh}
+ .sd .wm.big1 .m{animation:cutm linear;animation-timeline:scroll(root);animation-range:0 48svh}.sd .wm.big1 .l{animation:cutl linear;animation-timeline:scroll(root);animation-range:0 48svh}}
 @media(prefers-reduced-motion:reduce){.pz img,.co img,.big img{transition:none!important}.home .wm,.opening .card,.opening p span{animation:none!important}.js .rs,.js .dn,.js .wd .w{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}}
 </style>
 <script>try{if(sessionStorage.tj)document.documentElement.classList.add('seen');sessionStorage.tj=1}catch(e){document.documentElement.classList.add('seen')}</script>
@@ -661,32 +667,40 @@ const split=el=>{let n=0;const go=x=>[...x.childNodes].forEach(c=>{if(c.nodeType
 $$('.say,.quote p,.homes h2,.side.tx h2').forEach(split);
 $$('.rail3 .pz,#one .pz,.co a,.band .big,.consult').forEach(e=>e.classList.add('rs'));$$('.band h2,.band .cap').forEach(e=>e.classList.add('dn'));
 let wait=[...$$('.rs,.wd')];
+const SD=!calm&&CSS.supports('animation-timeline: scroll()');if(SD)document.documentElement.classList.add('sd');wm.classList.add('big1');
+/* the steady screen height: Safari's bar sliding away must not move anything */
+const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.append(pr);
+const kf=document.createElement('style');document.head.append(kf);const put=(el,k,v)=>{if(el['_'+k]!==v){el['_'+k]=v;el.style[k]=v}};
 let W=0,FS=0,T0=0,VH=0,e=null,goal=0,t0=0,go=0;const Y0=()=>wide()?203:VH*.247,PX=n=>wide()?n:n/820*VH;
-const size=()=>{VH=innerHeight;W=wm.offsetWidth;FS=parseFloat(getComputedStyle(wm).fontSize);T0=parseFloat(getComputedStyle(wm).top);op.style.setProperty('--wy',Y0()+'px');tick()};
+const size=()=>{VH=pr.offsetHeight||innerHeight;W=wm.offsetWidth;FS=parseFloat(getComputedStyle(wm).fontSize);T0=parseFloat(getComputedStyle(wm).top);op.style.setProperty('--wy',Y0()+'px');
+ if(SD&&!wide()){const at=s=>`translate(${-W*s/2}px,${(s===1?Y0():T0)-T0-FS*s/2}px) scale(${s})`;
+  /* scroll positions where the photo's top edge meets the bottom and the top of the name */
+  let Pt=0;for(let q=im0;q;q=q.offsetParent)Pt+=q.offsetTop;const k=1+390*.2564/PX(400),a=Y0()-FS*.62,h=FS*1.42,Y=e=>Math.max(0,Math.min(99,(Pt+390*.1564-e)/k/(VH*.48)*100)).toFixed(2)+'%';
+  kf.textContent=`@keyframes shrink{from{transform:${at(1)}}to{transform:${at(17/FS)}}}@keyframes cutl{0%,${Y(a+h)}{clip-path:inset(100% 0 0 0)}${Y(a)},100%{clip-path:inset(0 0 0 0)}}@keyframes cutm{0%,${Y(a+h)}{clip-path:inset(0 0 0 0)}${Y(a)},100%{clip-path:inset(0 0 100% 0)}}`}
+ tick()};
 const items=[...$$('header nav a'),$('.sv'),$('header .wa'),$('.menu')];
 const trail=n=>{e+=(goal-e)*(1-Math.exp(-Math.max(0,Math.min(50,n-t0))/101));t0=n;if(Math.abs(goal-e)<.001){e=goal;go=0}tick();if(go)requestAnimationFrame(trail)};
 function tick(){
- const y=scrollY,vh=VH;goal=E((y-PX(419))/PX(334));
- if(e===null||calm)e=goal;else if(!go&&goal!==e){go=1;t0=performance.now();requestAnimationFrame(trail)}
+ const y=scrollY,vh=VH,ih=innerHeight;goal=E((y-PX(419))/PX(334));
+ if(e===null||calm||(SD&&!wide()))e=goal;else if(!go&&goal!==e){go=1;t0=performance.now();requestAnimationFrame(trail)}
  const s=1+((wide()?.4:17/FS)-1)*e,mid=T0+(Y0()-T0)*(1-e);
- wm.style.transform=`translate(${-W*s/2}px,${mid-T0-FS*s/2}px) scale(${s})`;
- const z=calm?1.1:.8436+.2564*E(y/PX(400));im0.style.transform=`scale(${z})`;
- $('.opening p').style.opacity=1-E(y/(vh*.1));
+ if(!SD||wide())wm.style.transform=`translate(${-W*s/2}px,${mid-T0-FS*s/2}px) scale(${s})`;
+ const z=calm?1.1:.8436+.2564*E(y/PX(400));if(!SD){im0.style.transform=`scale(${z})`;$('.opening p').style.opacity=1-E(y/(vh*.1))}
  /* what lies beneath each header item */
  const D=[...$$('[data-dark]')].map(d=>{const r=d.getBoundingClientRect();return{t:r.top,b:r.bottom,l:r.left,r:r.right}}).filter(r=>r.b>0&&r.t<vh*.6);
- items.forEach(x=>{const r=x.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;x.classList.toggle('lt',r.width>0&&D.some(d=>cx>d.l&&cx<d.r&&cy>d.t&&cy<d.b))});
+ items.map(x=>[x,x.getBoundingClientRect()]).forEach(([x,r])=>{const cx=r.left+r.width/2,cy=r.top+r.height/2;x.classList.toggle('lt',r.width>0&&D.some(d=>cx>d.l&&cx<d.r&&cy>d.t&&cy<d.b))});
  /* the name: white inside the photo, maroon outside, cut on the edge itself */
  const h=FS*s*1.42,a=mid-FS*s*.62,mx=innerWidth/2,g=D.filter(d=>mx>d.l&&mx<d.r&&d.b>a&&d.t<a+h).sort((u,v)=>(Math.min(v.b,a+h)-Math.max(v.t,a))-(Math.min(u.b,a+h)-Math.max(u.t,a)))[0];
  const A=g?E((g.t-a)/h)*100:100,B=g?E((g.b-a)/h)*100:100;
- wmL.style.clipPath=`inset(${A}% 0 ${100-B}% 0)`;
- wmM.style.clipPath=!g||A>=100?'inset(0)':A>0?`inset(0 0 ${100-A}% 0)`:`inset(${B}% 0 0 0)`;
+ put(wmL,'clipPath',`inset(${A}% 0 ${100-B}% 0)`);
+ put(wmM,'clipPath',!g||A>=100?'inset(0)':A>0?`inset(0 0 ${100-A}% 0)`:`inset(${B}% 0 0 0)`);
  /* arrivals */
- const end=y+vh>=document.documentElement.scrollHeight-4;
- wait=wait.filter(el=>{const r=el.getBoundingClientRect();if(r.top>vh*(el.classList.contains('rs')?(wide()?.82:.94):.9)&&!end)return true;el.classList.add('in');return false});
+ const end=y+ih>=document.documentElement.scrollHeight-4;
+ wait=wait.filter(el=>{const r=el.getBoundingClientRect();if(r.top>ih*(el.classList.contains('rs')?(wide()?.82:.94):.9)&&!end)return true;el.classList.add('in');return false});
 }
 /* touch screens have no hover, so there one piece at a time cross-fades by itself */
 if(!calm&&!matchMedia('(hover:hover)').matches){let n=-1;setInterval(()=>{const r=rl.getBoundingClientRect(),all=[...$$('.rail3 .pz')];all.forEach(x=>x.classList.remove('on'));if(document.hidden||r.top>innerHeight*.75||r.bottom<80)return;const v=all.filter(x=>{const q=x.getBoundingClientRect();return q.left>=-4&&q.right<=innerWidth+4});if(v.length){n=(n+1)%v.length;v[n].classList.add('on')}},1900)}
-let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}},{passive:true});addEventListener('resize',size);size();if(document.fonts)document.fonts.ready.then(size);addEventListener('load',size);
+let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}},{passive:true});let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0&&pr.offsetHeight===VH)tick();else{w0=innerWidth;size()}});size();if(document.fonts)document.fonts.ready.then(size);addEventListener('load',size);
 drawSaved();
 $$('[data-wa]').forEach(a=>{a.href=TJ.waLink(a.dataset.wa);a.target='_blank';a.rel='noopener'});
 const nv=$('#nav'),tog=o=>{nv.classList.toggle('open',o);$('.menu').setAttribute('aria-expanded',nv.classList.contains('open'))};

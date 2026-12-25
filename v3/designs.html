@@ -478,6 +478,12 @@ header .mo{display:none}
  .ft{grid-template-columns:1fr 1fr}.ft p{grid-column:1/-1}
  #sd{padding:22px}
 }
+/* where the browser can tie motion to the scroll by itself, it does: no script per frame, so nothing freezes on a busy phone. Class sd is set by the script */
+.sd .opening .im{animation:grow linear both;animation-timeline:scroll(root);animation-range:0 400px}@keyframes grow{from{transform:scale(.8436)}to{transform:scale(1.1)}}
+.sd .opening p{animation:tagout linear both;animation-timeline:scroll(root);animation-range:0 10svh}@keyframes tagout{to{opacity:0}}
+@media(max-width:900px){.sd .opening .im{animation-range:0 48.78svh}
+ .sd .home .wm.big1{animation:in .75s calc(var(--d,.1s) + .15s) cubic-bezier(.44,0,.56,1) backwards,shrink linear both;animation-timeline:auto,scroll(root);animation-range:normal,51.1svh 91.83svh}
+ .sd .wm.big1 .m{animation:cutm linear;animation-timeline:scroll(root);animation-range:0 48svh}.sd .wm.big1 .l{animation:cutl linear;animation-timeline:scroll(root);animation-range:0 48svh}}
 @media(prefers-reduced-motion:reduce){.pz img,.co img,.big img{transition:none!important}.home .wm,.opening .card,.opening p span{animation:none!important}.js .rs,.js .dn,.js .wd .w{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}}
 </style>
 <script>try{if(sessionStorage.tj)document.documentElement.classList.add('seen');sessionStorage.tj=1}catch(e){document.documentElement.classList.add('seen')}</script>
