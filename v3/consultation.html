@@ -357,8 +357,30 @@ header .right{grid-column:3;grid-row:1}header>.wm{grid-column:2;grid-row:1}heade
 .opening{position:relative}
 .opening p{position:absolute;left:0;right:0;top:calc(var(--wy,20svh) + clamp(46px,10.6vw,176px)*.78);text-align:center;font:italic 400 clamp(19px,1.7vw,26px) "Cormorant Garamond",serif;color:var(--soft)}
 .opening .card{margin-top:0;padding-top:54svh}
-.opening .im{height:max(100svh,84vw);clip-path:inset(0 var(--cx,8vw) 0 var(--cx,8vw) round var(--cr,20px));overflow:hidden}
-.opening img{object-position:50% 40%}
+.opening .pin{height:215svh}
+.opening .im{position:sticky;top:0;height:100svh;clip-path:inset(0 var(--cx,8vw) 0 var(--cx,8vw) round var(--cr,20px));overflow:hidden}
+.opening .im img{position:absolute;left:0;top:0;width:100%;height:max(122svh,95.4vw);object-position:50% 50%;will-change:transform}
+/* the name is drawn twice, maroon and white, and each copy is cut exactly where the photo's edge passes */
+.wm .m,.wm .l{display:block;padding:.12em .3em .3em;margin:-.12em -.3em -.3em}
+.wm .l{position:absolute;left:0;top:0;color:#fff;clip-path:inset(100% 0 0);text-shadow:0 0 .22em rgba(20,8,5,.35)}
+.wm i,.giant i{display:inline-block;font-style:normal}
+.giant{overflow:hidden;padding:.05em 0 .22em;margin-bottom:0!important}
+.up{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .06em .16em 0;margin:-.08em -.06em -.16em 0}.up>span{display:inline-block}
+.js .up>span,.js .giant i{transform:translateY(118%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*55ms)}
+.js .in .up>span,.js .up.in>span,.js .giant.in i{transform:none}
+@keyframes rise{from{transform:translateY(125%)}}
+@keyframes cardup{from{transform:translateY(46svh)}}
+.wm i{animation:rise 1.25s calc(var(--d,.15s) + var(--i)*60ms) cubic-bezier(.2,.8,.2,1) backwards}
+.opening .card{animation:cardup 1.5s calc(var(--d,.15s) + .25s) cubic-bezier(.2,.8,.2,1) backwards}
+.opening p span{display:inline-block;animation:fadein 1.2s calc(var(--d,.15s) + .9s) ease backwards}@keyframes fadein{from{opacity:0;transform:translateY(12px)}}
+html:not(.seen) body{--d:2.6s}
+/* photos open upwards, settle, then drift inside their frame while the page moves */
+.js .veilup{clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.35s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--n,0)*110ms)}
+.js .veilup.in{clip-path:inset(0 0 0 0 round var(--r))}
+.dr{scale:1.17;transition:scale 1.9s cubic-bezier(.2,.75,.15,1)!important;will-change:translate}
+.js .veilup:not(.in) .dr{scale:1.45}
+.js .pz .nm,.js .pz small,.js .pz .ht{transition:opacity .8s .5s;}.js .pz:not(.on1) .nm,.js .pz:not(.on1) small,.js .pz:not(.on1) .ht{opacity:0}
+.say span{color:var(--olive);opacity:.26;transition:opacity .35s}.say span.on{opacity:1}
 /* labels, statements */
 .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:400;color:var(--olive);margin-bottom:14px}
 .lab h2{font-size:14px;font-weight:400;letter-spacing:0}
@@ -375,7 +397,7 @@ header .right{grid-column:3;grid-row:1}header>.wm{grid-column:2;grid-row:1}heade
 .pz .ph,.pc .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--paper);transform:translateZ(0)}
 .pz button.go{display:block;width:100%;text-align:left}
 .pz .ph{display:block;position:relative}
-.pz img{transition:opacity .6s,transform 1.4s var(--ease)}
+.pz img{transition:opacity .9s,transform 2.6s var(--ease)}
 .pz .z{position:absolute;inset:0;opacity:0;transform:scale(1.5)}
 .pz .nm{display:block;font-size:15px;font-weight:400;margin-top:12px}.pz small{display:block;font-size:13px;color:var(--soft);margin-top:3px}
 .ht{position:absolute;right:-8px;bottom:-3px;width:44px;height:44px;display:grid;place-items:center;z-index:2;color:var(--olive)}
@@ -384,12 +406,12 @@ header .right{grid-column:3;grid-row:1}header>.wm{grid-column:2;grid-row:1}heade
 .ht[aria-pressed=true] svg{fill:var(--olive)}
 .arr{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .arr button{width:44px;height:44px;border-radius:50%;background:var(--paper);color:var(--olive);font-size:18px;transition:.25s}.arr button:hover{background:var(--olive);color:#fff}.arr button:disabled{opacity:.4;pointer-events:none}
-@media(hover:hover){.pz:hover .z{opacity:1;transform:scale(2.3)}}
+@media(hover:hover){.pz:hover .z{opacity:1;transform:scale(2.3)}}.pz.on .z{opacity:1;transform:scale(2.3)}
 /* collections */
 .co{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .co a,.big{position:relative;display:block;border-radius:var(--r);overflow:hidden;transform:translateZ(0);color:#fff}
 .co a{aspect-ratio:1/1}
-.co img,.big img{transition:transform 1.4s var(--ease)}.co a:hover img,.big:hover img{transform:scale(1.04)}
+@media(hover:hover){.co a:hover .dr,a.big:hover .dr{scale:1.23}}
 .co a:after,.big:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(26,10,6,.62))}
 .co h3,.big h2,.big .cap{position:absolute;z-index:1;bottom:clamp(16px,1.8vw,28px)}
 .co h3{left:0;right:0;text-align:center;font-size:clamp(20px,2vw,30px)}
@@ -453,7 +475,7 @@ header .mo{display:none}
  .home header>.wm{top:29px;font-size:12.6vw}
  .home header.menuon{background:var(--ivory)}.menuon .lt{color:var(--olive)!important;text-shadow:none}
  .opening p{top:calc(var(--wy,20svh) + 11vw)}
- .opening .card{padding-top:46svh}.opening .im{height:92svh}.opening img{object-position:63% 50%}
+ .opening .card{padding-top:46svh}.opening .pin{height:175svh}.opening .im img{object-position:63% 50%}
  .facts3{display:grid;grid-template-columns:auto auto;justify-content:space-evenly;text-align:center;font-size:15px;gap:18px 26px}
  .rail3{grid-auto-columns:64%;gap:10px;margin:0 calc(var(--g)*-1);padding:0 var(--g);scroll-padding:0 var(--g)}
  .co{grid-template-columns:1fr 1fr;gap:10px}.co a{aspect-ratio:4/5}.co h3{font-size:18px;padding:0 8px}
@@ -465,7 +487,7 @@ header .mo{display:none}
  .ft{grid-template-columns:1fr 1fr}.ft p{grid-column:1/-1}
  #sd{padding:22px}
 }
-@media(prefers-reduced-motion:reduce){.pz img,.co img,.big img{transition:none}}
+@media(prefers-reduced-motion:reduce){.pz img,.dr{transition:none!important}.wm i,.opening .card,.opening p span{animation:none!important}.js .up>span,.js .giant i{transform:none!important;transition:none}.js .veilup{clip-path:none!important}.say span{opacity:1}}
 </style>
 <script>try{if(sessionStorage.tj)document.documentElement.classList.add('seen');sessionStorage.tj=1}catch(e){document.documentElement.classList.add('seen')}</script>
 </head>
@@ -602,6 +624,16 @@ function drawSaved(){
 }
 document.addEventListener('click',e=>{const h=e.target.closest('[data-h]'),r=e.target.closest('[data-rm]'),c=h?h.dataset.h:r&&r.dataset.rm;if(!c)return;saved=saved.includes(c)?saved.filter(x=>x!==c):[...saved,c];drawSaved()});
 $('.sv').onclick=()=>$('#sd').showModal();$('#sd .x').onclick=()=>$('#sd').close();$('#sd').onclick=e=>{if(e.target===$('#sd'))$('#sd').close()};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,abc=(t,b='')=>[...t].map((c,i)=>`<i style="--i:${i}">${c===' '?'&nbsp;':c}</i>`).join('');
+$('.giant').innerHTML=abc('TRU JEWELS');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('.giant').classList.add('in');o.disconnect()}},{threshold:.25}).observe($('.giant'));
+/* gliding scroll for mouse wheels: the page eases to where the wheel points. Touch keeps the phone's own glide. */
+if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ let to=0,at=0,run=0,last=0;const stop=()=>{run=0};
+ const step=n=>{if(!run)return;const dt=Math.max(0,Math.min(50,n-last));last=n;if(Math.abs(scrollY-at)>3)return stop();at+=(to-at)*(1-Math.exp(-dt/115));if(Math.abs(to-at)<.6){at=to;run=0}scrollTo({top:at,behavior:'instant'});if(run)requestAnimationFrame(step)};
+ addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.querySelector('dialog[open]'))return;e.preventDefault();
+  if(!run)to=at=scrollY;to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,to+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1)));if(!run){run=1;last=performance.now();requestAnimationFrame(step)}},{passive:false});
+ ['pointerdown','keydown','popstate'].forEach(k=>addEventListener(k,stop,true));
+}
 new MutationObserver(()=>$('header').classList.toggle('menuon',$('#nav').classList.contains('open'))).observe($('#nav'),{attributes:true,attributeFilter:['class']});
 /*GRID*/
 drawSaved();
